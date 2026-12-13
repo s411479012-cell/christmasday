@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Klarna Exhibits — Frictionless Credit or Financial Trap?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#fff6f8; --bg-soft:#ffeef3; --surface:#ffffff; --surface-2:#ffe3ec;
+    --ink:#1c1116; --ink-2:#5c4750; --line:#f0c3d2; --pink:#ffb3c7;
+    --pink-strong:#e6007e; --pink-deep:#b8005f; --black:#171014; --black-2:#24181e;
+    --on-black:#fff6f8; --on-black-2:#ffc9da; --radius:18px; --bottom-padding:0px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#150e12; --bg-soft:#1e141a; --surface:#22161d; --surface-2:#2d1b25;
+      --ink:#fff3f6; --ink-2:#d8b7c2; --line:#4a2b3a; --pink:#ffb3c7;
+      --pink-strong:#ff5ca8; --pink-deep:#ff8fbe; --black:#0d090b; --black-2:#1a1216;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important; animation:none !important} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))}
+  a{color:var(--pink-deep)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
+  :focus-visible{outline:3px solid var(--pink-strong); outline-offset:2px; border-radius:6px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .hero{background:var(--black);color:var(--on-black);border-top:6px solid var(--pink-strong);padding:28px 0 36px}
+  .lang-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+  .lang-label{font-size:.82rem;font-weight:700;color:var(--on-black-2);letter-spacing:.04em}
+  .lang-switch{display:inline-flex;background:var(--black-2);border:1.5px solid #57404c;border-radius:999px;padding:4px;gap:4px}
+  .lang-btn{border:0;background:transparent;color:#ffe9f0;font-family:inherit;font-weight:900;font-size:.9rem;min-height:40px;padding:7px 18px;border-radius:999px;cursor:pointer}
+  .lang-btn[aria-pressed="true"]{background:var(--pink);color:#1c1116}
+  .hero .meta{font-family:"Archivo",sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--on-black-2);margin:0 0 14px}
+  .hero h1{font-family:"Archivo","Noto Sans TC",sans-serif;font-weight:900;line-height:1.02;letter-spacing:-.01em;font-size:clamp(2.3rem,7.2vw,4.3rem);margin:0 0 10px}
+  .hero h1 .pink{color:var(--pink)}
+  .hero h2{font-family:"Archivo","Noto Sans TC",sans-serif;font-weight:700;font-size:clamp(1.15rem,3.4vw,1.7rem);line-height:1.3;margin:0 0 16px;color:#fff}
+  .hero p.lede{max-width:44rem;color:#f3dbe3;margin:0 0 22px;font-size:1.02rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+  .chips li{border:1.5px solid #57404c;border-radius:999px;padding:7px 14px;font-size:.85rem;font-weight:700;color:#ffe9f0;background:var(--black-2)}
+  .chips li b{color:var(--pink)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:999px;font-weight:900;font-size:.95rem;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit}
+  .btn-pink{background:var(--pink);color:#1c1116}
+  .btn-ghost{background:transparent;color:#fff;border-color:#6b4d5c}
+  .btn-dark{background:var(--black);color:#fff}
+  .btn-outline{background:var(--surface);color:var(--ink);border-color:var(--line)}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:0;background:var(--surface-2);color:var(--ink);border:2px solid var(--pink-deep);border-radius:var(--radius);overflow:hidden;margin:-6px auto 0;transform:translateY(22px)}
+  .stat{padding:18px 18px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stat:nth-child(2n){border-right:none}
+  .stat:nth-child(n+3){border-bottom:none}
+  .stat .num{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(1.5rem,4.5vw,2.1rem);color:var(--pink-deep);line-height:1.05}
+  .stat .lbl{font-size:.85rem;font-weight:700;margin-top:4px}
+  .stat .src{font-size:.75rem;color:var(--ink-2)}
+  @media (min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}.stat{border-bottom:none}.stat:nth-child(2n){border-right:1px solid var(--line)}.stat:last-child{border-right:none}}
+  main{padding-top:56px}
+  section{padding:34px 0 6px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .sec-tag{font-family:"Archivo",sans-serif;font-weight:900;font-size:.8rem;letter-spacing:.12em;background:var(--black);color:var(--pink);border-radius:8px;padding:6px 12px;text-transform:uppercase}
+  @media (prefers-color-scheme: dark){.sec-tag{background:var(--pink);color:#1c1116}}
+  h3.sec-title{font-family:"Archivo","Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(1.45rem,4.6vw,2.1rem);line-height:1.2;margin:0}
+  .sec-sub{color:var(--ink-2);max-width:46rem;margin:8px 0 20px}
+  .sec-sub b{color:var(--ink)}
+  .route{display:grid;gap:12px;grid-template-columns:1fr}
+  @media (min-width:760px){.route{grid-template-columns:repeat(4,1fr)}}
+  .step{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:block}
+  .step:hover{border-color:var(--pink-strong)}
+  .step .n{font-family:"Archivo",sans-serif;font-weight:900;font-size:1.6rem;color:var(--pink-strong);line-height:1}
+  .step .t{font-weight:900;margin:8px 0 4px;font-size:1.02rem}
+  .step .d{font-size:.88rem;color:var(--ink-2)}
+  .step .go{font-size:.82rem;font-weight:900;color:var(--pink-deep);margin-top:10px;display:inline-block}
+  .cards{display:grid;gap:14px;grid-template-columns:1fr}
+  @media (min-width:760px){.cards{grid-template-columns:1fr 1fr}.cards .wide{grid-column:1/-1}}
+  .card{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px}
+  .card .kind{font-family:"Archivo",sans-serif;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--pink-deep)}
+  .card h4{margin:0;font-size:1.18rem;font-weight:900;line-height:1.35}
+  .card p{margin:0;font-size:.93rem;color:var(--ink-2)}
+  .card p b,.card li b{color:var(--ink)}
+  .card ul{margin:0;padding-left:1.15em;font-size:.93rem;color:var(--ink-2)}
+  .card li{margin:3px 0}
+  .card .cta{margin-top:auto;padding-top:8px}
+  .link-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;background:var(--black);color:#fff;border-radius:999px;font-weight:900;font-size:.9rem;text-decoration:none;border:2px solid var(--black)}
+  @media (prefers-color-scheme: dark){.link-btn{background:var(--pink);color:#1c1116;border-color:var(--pink)}}
+  .link-btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+  .quote{background:var(--bg-soft);border-radius:12px;padding:14px 16px;font-size:.93rem}
+  .quote .q{font-weight:900;color:var(--ink);font-size:1rem}
+  .search-tip{background:var(--black);color:var(--on-black);border-radius:12px;padding:14px 16px;font-size:.9rem}
+  .search-tip b{color:var(--pink)}
+  .search-tip code{background:var(--black-2);border:1px solid #57404c;border-radius:6px;padding:1px 7px;font-family:ui-monospace,Menlo,monospace;font-size:.85em;color:#ffe9f0;word-break:break-all}
+  .lab{background:var(--black);color:var(--on-black);border-radius:24px;padding:26px 22px 30px}
+  .lab h4{font-family:"Archivo","Noto Sans TC",sans-serif;font-weight:900;font-size:1.35rem;margin:0 0 6px}
+  .lab .lab-sub{color:#f3dbe3;font-size:.93rem;margin:0 0 20px;max-width:42rem}
+  .lab-grid{display:grid;gap:22px;grid-template-columns:1fr}
+  @media (min-width:820px){.lab-grid{grid-template-columns:1fr 1.15fr}}
+  .amount-out{font-family:"Archivo",sans-serif;font-weight:900;font-size:2.4rem;color:var(--pink);line-height:1}
+  .amount-lbl{font-size:.85rem;color:var(--on-black-2);font-weight:700;margin-bottom:6px}
+  input[type="range"]{width:100%;accent-color:var(--pink-strong);min-height:44px}
+  .range-marks{display:flex;justify-content:space-between;font-size:.75rem;color:#c9a3b1}
+  .vs{display:grid;gap:12px}
+  .vs-box{border:1.5px solid #57404c;border-radius:14px;padding:16px;background:var(--black-2)}
+  .vs-box.hot{border-color:var(--pink-strong);background:#2e1420}
+  .vs-box .vs-t{font-weight:900;font-size:.95rem;margin-bottom:4px}
+  .vs-box .vs-amt{font-family:"Archivo",sans-serif;font-weight:900;font-size:1.7rem;line-height:1.1}
+  .vs-box .vs-d{font-size:.85rem;color:#f3dbe3}
+  .pain{margin-top:10px}
+  .pain .pain-lbl{display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;color:var(--on-black-2)}
+  .bar{height:12px;border-radius:99px;background:#46323d;overflow:hidden;margin-top:5px}
+  .bar i{display:block;height:100%;background:var(--pink-strong);border-radius:99px;transition:width .25s ease}
+  .bar.soft i{background:var(--pink)}
+  .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+  .tl{border-top:3px solid var(--pink);padding-top:8px}
+  .tl .tl-w{font-size:.72rem;font-weight:800;letter-spacing:.06em;color:var(--on-black-2);text-transform:uppercase}
+  .tl .tl-a{font-family:"Archivo",sans-serif;font-weight:900;font-size:1.05rem}
+  .lab-note{font-size:.82rem;color:#c9a3b1;margin-top:16px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .tab-btn{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-weight:900;font-size:.9rem;cursor:pointer;font-family:inherit}
+  .tab-btn[aria-selected="true"]{background:var(--pink-deep);border-color:var(--pink-deep);color:#fff}
+  .tab-panel{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:22px}
+  .tab-panel h4{margin:0 0 8px;font-size:1.1rem}
+  .tab-panel ul{margin:0;padding-left:1.15em;color:var(--ink-2);font-size:.94rem}
+  .tab-panel li{margin:5px 0}
+  .tab-panel li b{color:var(--ink)}
+  [hidden]{display:none !important}
+  .recap{display:grid;gap:14px;grid-template-columns:1fr}
+  @media (min-width:760px){.recap{grid-template-columns:1fr 1fr}}
+  .recap .card h4{color:var(--pink-deep);font-family:"Archivo","Noto Sans TC",sans-serif;letter-spacing:.01em}
+  .poll{background:var(--surface-2);border:2px solid var(--pink-deep);border-radius:var(--radius);padding:22px}
+  .poll h4{margin:0 0 6px;font-size:1.15rem;font-weight:900}
+  .poll p{margin:0 0 14px;font-size:.92rem;color:var(--ink-2)}
+  .poll-btns{display:flex;flex-wrap:wrap;gap:10px}
+  .poll-result{margin-top:16px;display:grid;gap:10px}
+  .poll-row .poll-lbl{display:flex;justify-content:space-between;font-size:.85rem;font-weight:800}
+  .poll-row .bar{background:#e9ccd6}
+  @media (prefers-color-scheme: dark){.poll-row .bar{background:#3d2531}}
+  .refs{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:22px}
+  .refs ol{margin:0;padding-left:1.3em;font-size:.9rem;color:var(--ink-2)}
+  .refs li{margin:9px 0;padding-left:.4em}
+  .refs li b{color:var(--ink)}
+  .refs a{word-break:break-all}
+  footer.site{padding:26px 0 40px;color:var(--ink-2);font-size:.85rem}
+  footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="lang-bar">
+      <span class="lang-label" data-i18n="langLabel">語言 / Language</span>
+      <div class="lang-switch" role="group" aria-label="Language / 語言">
+        <button type="button" class="lang-btn" id="langZh" aria-pressed="true">Chinese</button>
+        <button type="button" class="lang-btn" id="langEn" aria-pressed="false">US</button>
+      </div>
+    </div>
+    <p class="meta" data-i18n="heroMeta">World Issue: Consumer Financial Vulnerability</p>
+    <h1>Frictionless Credit<br>or <span class="pink">Financial Trap?</span></h1>
+    <h2>Behavioral Marketing and Klarna's BNPL Strategy — Exhibits Hub</h2>
+    <p class="lede" data-i18n="heroLede">這是海報右下角 QR Code 連結的證據頁：把 Klarna 的官方主張、結帳實際運作、學術理論與英美監管證據，全部整理在同一頁。只要 3 分鐘，就能對照海報上的每一個論點，自己查核、自己判斷。</p>
+    <ul class="chips">
+      <li>Case: <b>Klarna (US &amp; UK)</b></li>
+      <li><b>Group 7</b></li>
+      <li>References: <b>APA 7th</b></li>
+    </ul>
+    <div class="hero-cta">
+      <a class="btn btn-pink" href="#route" data-i18n="ctaTour">開始 3 分鐘導覽 ↓</a>
+      <a class="btn btn-ghost" href="#exhibit-a" data-i18n="ctaEvidence">直接看證據</a>
+    </div>
+    <div class="stats" aria-label="Key figures">
+      <div class="stat"><div class="num">122M / 1.3M+</div><div class="lbl" data-i18n="s1l">全球活躍用戶與合作商家</div><div class="src" data-i18n="s1s">全球活躍用戶與合作商家（Klarna, 2026）</div></div>
+      <div class="stat"><div class="num">97%</div><div class="lbl" data-i18n="s2l">2025 年免息交易占比</div><div class="src" data-i18n="s2s">2025 年免息交易占比（Klarna, 2025）</div></div>
+      <div class="stat"><div class="num">&gt;60%</div><div class="lbl" data-i18n="s3l">美國 BNPL 用戶同時疊多筆貸款</div><div class="src" data-i18n="s3s">美國 BNPL 用戶同時疊多筆貸款（CFPB, 2024）</div></div>
+      <div class="stat"><div class="num">$136M</div><div class="lbl" data-i18n="s4l">2025 Q1 信用損失，年增 17%</div><div class="src" data-i18n="s4s">2025 Q1 信用損失（Q1 2025 Filings）</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="route" aria-labelledby="route-t">
+    <div class="sec-head"><span class="sec-tag">Start Here</span><h3 class="sec-title" id="route-t" data-i18n="routeTitle">導覽路線</h3></div>
+    <p class="sec-sub" data-i18n="routeSub">照這個順序看，就能完整走完海報的論證：<b>先聽 Klarna 怎麼說 → 再看結帳怎麼運作 → 然後看監管者查到什麼 → 最後回到理論與判決。</b></p>
+    <div class="route">
+      <a class="step" href="#exhibit-a"><div class="n">01</div><div class="t" data-i18n="r1t">Klarna 的主張</div><div class="d" data-i18n="r1d">Wikipink 公關專頁如何把自己定位成「比信用卡更健康」的替代方案。</div><span class="go">Exhibit A →</span></a>
+      <a class="step" href="#exhibit-b"><div class="n">02</div><div class="t" data-i18n="r2t">結帳實際運作</div><div class="d" data-i18n="r2d">Pay in 4 與 Klarna App 的真實介面，加上可以自己動手拉的拆帳互動對比。</div><span class="go">Exhibit B →</span></a>
+      <a class="step" href="#exhibit-c"><div class="n">03</div><div class="t" data-i18n="r3t">反方證據</div><div class="d" data-i18n="r3d">CFPB、英國 FCA 與 ASA 分別查到了什麼、罰了什麼、改了什麼規則。</div><span class="go">Exhibit C →</span></a>
+      <a class="step" href="#verdict"><div class="n">04</div><div class="t" data-i18n="r4t">理論與判決</div><div class="d" data-i18n="r4d">Pain of Paying、Liquidity Flypaper Effect，以及 2026 年 7 月英國新制的結論。</div><span class="go">Verdict →</span></a>
+    </div>
+  </section>
+
+  <section id="exhibit-a" aria-labelledby="a-t">
+    <div class="sec-head"><span class="sec-tag">Exhibit A</span><h3 class="sec-title" id="a-t" data-i18n="aTitle">Klarna 的主張 — Promotion &amp; PR</h3></div>
+    <p class="sec-sub" data-i18n="aSub">海報的核心問題是：<b>Klarna 的結帳框架，究竟是在減輕、還是在加深消費者的財務脆弱性？</b>要回答它，先看 Klarna 自己怎麼行銷自己。Wikipink 是 Klarna 的透明化公關專頁（2024 年 4 月推出），也是全案最關鍵的一號證物——它主張 BNPL 是「更健康的信用卡替代方案」。</p>
+    <div class="cards">
+      <article class="card wide">
+        <div class="kind">Primary Exhibit · PR Campaign</div>
+        <h4 data-i18n="a1t">Wikipink（美國版）— Klarna 的自我定位</h4>
+        <div class="quote"><div class="q" data-i18n="a1q">Klarna 在這一頁主張的數字：</div><span data-i18n="a1b">99% 還款率、不到 1% 進入催收、用戶平均欠款 <b>$87</b>——對比信用卡用戶平均欠款 <b>$6,730</b>。這組對比就是海報要檢驗的主張本身：數字是真的，但它是「單一訂單」視角，還是「整個家庭跨 App 疊貸」的視角？</span></div>
+        <p data-i18n="a1p">對照海報 <b>Impact</b> 區塊的 “Single-Order vs. Household Gap”：Klarna 的 &lt;1% 與 CFPB 查到的 &gt;60% 跨 App 疊貸可以同時成立——差別只在統計的單位。</p>
+        <div class="cta"><a class="link-btn" href="https://www.klarna.com/us/wikipink/" target="_blank" rel="noopener" data-i18n="a1c">開啟 Wikipink (US) ↗</a></div>
+      </article>
+      <article class="card">
+        <div class="kind">Comparison · Global Version</div>
+        <h4 data-i18n="a2t">Wikipink（全球版）</h4>
+        <p data-i18n="a2p">同一個公關主張的全球版本。與美國版並讀，可以看出 Klarna 如何依市場調整透明化敘事——這是海報 <b>Promotion</b> 分析的對照材料。</p>
+        <div class="cta"><a class="link-btn alt" href="https://www.klarna.com/international/wikipink-global/" target="_blank" rel="noopener" data-i18n="a2c">開啟 Wikipink Global ↗</a></div>
+      </article>
+      <article class="card">
+        <div class="kind">Scale · Official Figures</div>
+        <h4 data-i18n="a3t">Klarna Newsroom — 規模數據來源</h4>
+        <p data-i18n="a3p">海報頂部的規模數字出自這裡：<b>122M 用戶、1.3M+ 商家、每日 3.4M 筆交易</b>。這是 Klarna 官方發布的新聞中心，也是報告中所有公司規模數據的一手出處。</p>
+        <div class="cta"><a class="link-btn alt" href="https://www.klarna.com/international/press/" target="_blank" rel="noopener" data-i18n="a3c">開啟 Newsroom ↗</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="exhibit-b" aria-labelledby="b-t">
+    <div class="sec-head"><span class="sec-tag">Exhibit B</span><h3 class="sec-title" id="b-t" data-i18n="bTitle">實際運作 — Product · Price · Place</h3></div>
+    <p class="sec-sub" data-i18n="bSub">主張看完，來看產品本身怎麼在結帳頁面運作：<b>0% APR 的拆帳如何降低付款痛感、App 又如何同時扮演「預算工具」與「購物入口」。</b></p>
+    <div class="cards">
+      <article class="card">
+        <div class="kind">Product / Price · Checkout</div>
+        <h4 data-i18n="b1t">Pay in 4 — 結帳拆帳介面</h4>
+        <ul data-i18n="b1ul"><li><b>4 期免息</b>，每兩週自動扣款一次</li><li>結帳頁只凸顯「今天付 1/4」，總價退到次要位置</li><li>逾期費設有上限（最高 <b>$7</b>），但扣款撞上其他自動扣款時，銀行透支費不在 Klarna 的承諾範圍內</li></ul>
+        <p data-i18n="b1p">這正是海報 4Ps 中 <b>Price</b> 的矛盾：「0% APR upfront (merchant-funded), yet colliding auto-debits trigger bank overdraft fees.」</p>
+        <div class="cta"><a class="link-btn" href="https://www.klarna.com/us/payments/pay-in-4/" target="_blank" rel="noopener" data-i18n="b1c">開啟 Pay in 4 官方頁 ↗</a></div>
+      </article>
+      <article class="card">
+        <div class="kind">Product · App</div>
+        <h4 data-i18n="b2t">Klarna App — 預算工具 × 購物入口</h4>
+        <ul data-i18n="b2ul"><li><b>預算追蹤</b>、還款提醒、消費分類——「負責任」的一面</li><li>比價、現金回饋、App 內購物——推高消費的一面</li><li>同一個 App 同時是剎車與油門，這是海報所稱 <b>“Fin-Washing” Conflict</b> 的介面證據</li></ul>
+        <p data-i18n="b2p">對應海報 <b>Product</b>：Pay in 4、Pay Now、Pay in 30 與 App（budgets + cashback）。</p>
+        <div class="cta"><a class="link-btn" href="https://www.klarna.com/us/klarna-app/" target="_blank" rel="noopener" data-i18n="b2c">開啟 Klarna App 官方頁 ↗</a></div>
+      </article>
+    </div>
+
+    <div style="height:16px"></div>
+    <div class="lab" aria-labelledby="lab-t">
+      <h4 id="lab-t" data-i18n="labTitle">互動實驗室：$120 拆成 4 × $30，痛感少了 75%</h4>
+      <p class="lab-sub" data-i18n="labSub">Prelec &amp; Loewenstein (1998) 的 <b>Pain of Paying（付款痛感）</b>理論指出：付款與消費在時間上「解耦」，痛感就會下降。拉動金額，親自看一次結帳頁面是怎麼重新框架（reframe）同一筆支出的。</p>
+      <div class="lab-grid">
+        <div>
+          <div class="amount-lbl" data-i18n="labAmount">購物金額（USD）</div>
+          <div class="amount-out" id="amountOut">$120</div>
+          <input type="range" id="amountRange" min="40" max="400" step="4" value="120" aria-label="Amount 40 to 400 USD">
+          <div class="range-marks"><span>$40</span><span>$400</span></div>
+          <div class="timeline" id="timeline" aria-label="Pay in 4 timeline"></div>
+          <p class="lab-note" data-i18n="labNote">時間軸：今天付第 1 期，其後每兩週自動扣款一次，共 6 週付清。0% APR；總額不變，改變的只有「感覺」。</p>
+        </div>
+        <div class="vs">
+          <div class="vs-box">
+            <div class="vs-t" data-i18n="vs1t">一次付清 — 結帳頁的感受</div>
+            <div class="vs-amt" id="fullAmt">$120</div>
+            <div class="vs-d" data-i18n="vs1d">全額在按下結帳的瞬間離開帳戶，痛感 100% 集中在今天。</div>
+            <div class="pain"><div class="pain-lbl"><span>Upfront Pain of Paying</span><span>100%</span></div><div class="bar"><i id="painFull" style="width:100%"></i></div></div>
+          </div>
+          <div class="vs-box hot">
+            <div class="vs-t" data-i18n="vs2t">Pay in 4 — 結帳頁的感受</div>
+            <div class="vs-amt" id="splitAmt">今天只需 $30</div>
+            <div class="vs-d" data-i18n="vs2d">頁面凸顯的是第 1 期金額；其餘 3 期變成「未來的事」，當下痛感只剩約 1/4。</div>
+            <div class="pain"><div class="pain-lbl"><span>Upfront Pain of Paying</span><span>25% (−75%)</span></div><div class="bar soft"><i id="painSplit" style="width:25%"></i></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="height:22px"></div>
+    <div class="tabs" role="tablist" aria-label="Claim vs evidence">
+      <button class="tab-btn" role="tab" id="tab-claim" aria-selected="true" aria-controls="panel-claim" data-i18n="tabClaim">Klarna 這樣說</button>
+      <button class="tab-btn" role="tab" id="tab-evidence" aria-selected="false" aria-controls="panel-evidence" data-i18n="tabEvidence">監管者查到的是</button>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="panel-claim" aria-labelledby="tab-claim">
+      <h4>“A smooth, transparent alternative to broken legacy credit cards.”</h4>
+      <ul data-i18n="claimUl"><li><b>定位：</b>比信用卡更健康、更透明的替代方案（Wikipink, 2024）</li><li><b>還款表現：</b>99% 還款率、&lt;1% 進入催收、平均欠款 $87（vs. 信用卡 $6,730）</li><li><b>產品承諾：</b>97% 交易免息、逾期費有上限、App 提供預算追蹤與提醒</li><li><b>對商家的承諾（B2B）：</b>提高轉換率與客單價（AOV 約 $103），每日 3.4M 筆訂單的流量入口</li></ul>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="panel-evidence" aria-labelledby="tab-evidence" hidden>
+      <h4 data-i18n="evTitle">同一批消費者，換個統計單位，故事就不一樣了</h4>
+      <ul data-i18n="evUl"><li><b>疊貸：</b>&gt;60% 美國 BNPL 用戶同時在多個平台借貸（CFPB, 2024）——單一平台的 &lt;1% 催收率看不到跨 App 的總曝險</li><li><b>使用者輪廓：</b>21% 有信用紀錄的美國成年人用過 BNPL；借款人偏次級信用、信用卡額度使用率約 70%（CFPB）</li><li><b>損失：</b>Klarna 2025 Q1 信用損失 $136M、年增 17%——成長的代價開始出現在財報上</li><li><b>行銷紀錄：</b>2020 年 12 月，英國 ASA 禁止 4 則 #KlarnaIt 網紅廣告，認定其在疫情封城期間不負責任地鼓勵消費</li></ul>
+    </div>
+  </section>
+
+  <section id="exhibit-c" aria-labelledby="c-t">
+    <div class="sec-head"><span class="sec-tag">Exhibit C</span><h3 class="sec-title" id="c-t" data-i18n="cTitle">反方證據 — 監管與裁決</h3></div>
+    <p class="sec-sub" data-i18n="cSub">這一區是海報論證的另一半：<b>不是 Klarna 的說法，而是美國與英國監管機構的調查、裁決與新法。</b>三份文件分別回答三個問題——市場出了什麼事、廣告哪裡越線、法律接下來怎麼管。</p>
+    <div class="cards">
+      <article class="card wide">
+        <div class="kind">US Regulator · Market Report</div>
+        <h4 data-i18n="c1t">CFPB — Buy Now, Pay Later 市場與消費者衝擊報告</h4>
+        <p data-i18n="c1p">美國消費者金融保護局（CFPB）的官方研究：BNPL 用戶的財務輪廓、<b>跨平台疊貸</b>、自動扣款爭議與數據使用風險，都出自這份報告。它是海報上 CFPB 數據（21% 使用率、&gt;60% 疊貸）的原始出處。</p>
+        <div class="cta"><a class="link-btn" href="https://www.consumerfinance.gov/data-research/research-reports/buy-now-pay-later-market-trends-and-consumer-impacts/" target="_blank" rel="noopener" data-i18n="c1c">開啟 CFPB 報告 ↗</a></div>
+      </article>
+      <article class="card">
+        <div class="kind">UK Regulator · New Regime 2026</div>
+        <h4 data-i18n="c2t">FCA — BNPL 納入法定監管</h4>
+        <p data-i18n="c2p">英國金融行為監管局（FCA）官網。源自 Woolard Review 的改革將 BNPL 納入法定監管，<b>2026 年 7 月 15 日生效</b>：強制負擔能力審查、風險揭露、退款權與金融申訴專員（Ombudsman）救濟管道。</p>
+        <div class="search-tip" data-i18n="c2tip">在 FCA 官網搜尋：<code>Deferred Payment Credit</code> 或 <code>Buy Now Pay Later regulation 2026</code>，可找到最新諮詢與立法文件。</div>
+        <div class="cta"><a class="link-btn alt" href="https://www.fca.org.uk/" target="_blank" rel="noopener" data-i18n="c2c">前往 FCA 官網 ↗</a></div>
+      </article>
+      <article class="card">
+        <div class="kind">UK Ruling · Advertising Ban 2020</div>
+        <h4 data-i18n="c3t">ASA — 2020/12/23 Klarna 廣告禁令</h4>
+        <p data-i18n="c3p">英國廣告標準局（ASA）於 <b>2020 年 12 月 23 日</b>裁決禁止 Klarna Bank AB 的 4 則 #KlarnaIt 疫情封城網紅廣告——這是海報 <b>Promotion</b> 倫理分析的核心裁決案例。</p>
+        <div class="search-tip" data-i18n="c3tip">在 ASA 裁決查詢頁搜尋：<code>Klarna Bank AB</code>，日期設定 <code>23 December 2020</code>，即可讀到完整裁決理由。</div>
+        <div class="cta"><a class="link-btn alt" href="https://www.asa.org.uk/codes-and-rulings/rulings.html" target="_blank" rel="noopener" data-i18n="c3c">前往 ASA 裁決查詢 ↗</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="verdict" aria-labelledby="v-t">
+    <div class="sec-head"><span class="sec-tag">Theory &amp; Verdict</span><h3 class="sec-title" id="v-t" data-i18n="vTitle">理論基礎與 July 2026 判決</h3></div>
+    <p class="sec-sub" data-i18n="vSub">海報的行為科學鏡頭來自兩篇文獻；結論則落在英國新制——<b>當「無摩擦」本身成為風險，監管的回應就是把摩擦加回去。</b></p>
+    <div class="cards">
+      <article class="card">
+        <div class="kind">Theory · Marketing Science, 1998</div>
+        <h4>Pain of Paying — Prelec &amp; Loewenstein (1998)</h4>
+        <p data-i18n="v1p">付款痛感理論：付款與消費的時間耦合程度，決定消費者有多「痛」。把 $120 拆成 4 × $30，就是把即時痛感切成 1/4——上面互動實驗室的理論出處。</p>
+        <div class="cta"><a class="link-btn alt" href="https://doi.org/10.1287/mksc.17.1.4" target="_blank" rel="noopener">DOI: 10.1287/mksc.17.1.4 ↗</a></div>
+      </article>
+      <article class="card">
+        <div class="kind">Theory · NBER WP No. 30508, 2022</div>
+        <h4>Liquidity Flypaper Effect — Di Maggio, Katz &amp; Williams (2022)</h4>
+        <p data-i18n="v2p">流動性黏蠅紙效應：結帳頁上即時可得的無摩擦信用，會「黏住」並直接轉化為更高的零售支出——解釋了為什麼 BNPL 能同時提高商家 AOV 與消費者曝險。</p>
+        <div class="cta"><a class="link-btn alt" href="https://www.nber.org/papers/w30508" target="_blank" rel="noopener" data-i18n="v2c">開啟 NBER Working Paper ↗</a></div>
+      </article>
+      <article class="card wide">
+        <div class="kind">Verdict · Effective July 15, 2026</div>
+        <h4 data-i18n="v3t">UK FCA Regime — 判決：把摩擦加回去</h4>
+        <ul data-i18n="v3ul"><li><b>Affordability checks：</b>放款前必須做負擔能力審查，不再是結帳頁一鍵通過</li><li><b>Risk disclosures：</b>風險揭露義務，拆帳的總成本與後果必須講清楚</li><li><b>Refund rights &amp; Ombudsman access：</b>退款權保障，並可向金融申訴專員求償</li></ul>
+        <p data-i18n="v3p">本組的結論：Klarna 的行銷框架在「單筆訂單」層次大致誠實，但它系統性地讓消費者低估「跨平台總曝險」。當行銷的無摩擦與消費者的財務脆弱性相撞，2026 年英國新制給出的答案，是用制度重新製造健康的摩擦。</p>
+      </article>
+    </div>
+
+    <div style="height:18px"></div>
+    <div class="poll" aria-labelledby="poll-t">
+      <h4 id="poll-t" data-i18n="pollTitle">看完兩邊證據，你的判斷是？</h4>
+      <p data-i18n="pollSub">點下你的立場，看看此刻這台裝置上其他訪客的分布。（結果只顯示在這台裝置上，不會上傳。）</p>
+      <div class="poll-btns">
+        <button class="btn btn-dark" type="button" data-vote="credit" data-i18n="pollB1">Frictionless Credit — 有益的創新</button>
+        <button class="btn btn-outline" type="button" data-vote="trap" data-i18n="pollB2">Financial Trap — 需要被管制的陷阱</button>
+        <button class="btn btn-outline" type="button" data-vote="depends" data-i18n="pollB3">看情境 — 工具中立，用法決定</button>
+      </div>
+      <div class="poll-result" id="pollResult" hidden>
+        <div class="poll-row"><div class="poll-lbl"><span>Frictionless Credit</span><span data-pct="credit">0%</span></div><div class="bar"><i data-bar="credit" style="width:0%"></i></div></div>
+        <div class="poll-row"><div class="poll-lbl"><span>Financial Trap</span><span data-pct="trap">0%</span></div><div class="bar"><i data-bar="trap" style="width:0%"></i></div></div>
+        <div class="poll-row"><div class="poll-lbl"><span data-i18n="pollDepends">看情境</span><span data-pct="depends">0%</span></div><div class="bar"><i data-bar="depends" style="width:0%"></i></div></div>
+        <p style="margin:4px 0 0; font-size:.82rem" id="pollTotal"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="poster-map" aria-labelledby="p-t">
+    <div class="sec-head"><span class="sec-tag">Poster Map</span><h3 class="sec-title" id="p-t" data-i18n="pTitle">海報四區塊速覽</h3></div>
+    <p class="sec-sub" data-i18n="pSub">這一區與 A1 海報的四個區塊一一對應，方便對照查核。</p>
+    <div class="recap">
+      <article class="card"><h4>WORLD ISSUE &amp; BEHAVIORAL LENS</h4><ul data-i18n="p1ul"><li>21% 有信用紀錄的美國成年人使用 BNPL；借款人偏次級信用、信用卡額度使用率約 70%（CFPB）</li><li>核心問題：Klarna 的結帳框架是減輕還是加深財務脆弱性？</li><li>Pain of Paying (1998)：$120 → 4 × $30，即時痛感 −75%</li><li>Liquidity Flypaper Effect (2022)：無摩擦信用直接推高零售支出</li></ul></article>
+      <article class="card"><h4>OBJECTIVES &amp; STP STRATEGY</h4><ul data-i18n="p2ul"><li><b>Dual Goals：</b>品牌面「比信用卡更健康」 vs. B2B 面提高轉換率與 AOV（全球約 $103）</li><li><b>Primary Target：</b>現金流受限的 Gen Z 與 Millennials（18–39 歲）＋ 1.3M+ 商家（每日 3.4M 筆訂單）</li><li><b>Positioning：</b>“Smooth, transparent alternative to broken legacy credit cards”</li></ul></article>
+      <article class="card"><h4>INTEGRATED 4Ps MARKETING MIX</h4><ul data-i18n="p3ul"><li><b>Product：</b>Pay in 4、Pay Now、Pay in 30 與 App（預算＋現金回饋）</li><li><b>Price：</b>0% APR（商家負擔），但自動扣款相撞會觸發銀行透支費</li><li><b>Place：</b>商品頁 On-Site Messaging ＋ 2025 年 3 月 DoorDash 合作（“burrito loans” 反彈）</li><li><b>Promotion：</b>Wikipink PR（2024 年 4 月） vs. 英國 ASA 禁令（2020 年 12 月，4 則 #KlarnaIt 網紅廣告）</li></ul></article>
+      <article class="card"><h4>IMPACT, ETHICS &amp; JULY 2026 VERDICT</h4><ul data-i18n="p4ul"><li><b>Single-Order vs. Household Gap：</b>Klarna &lt;1% 催收 vs. &gt;60% 跨 App 疊貸與 $136M Q1’25 損失</li><li><b>“Fin-Washing” Conflict：</b>營收依賴衝動型 AOV，與預算管理 PR 互相矛盾</li><li><b>UK FCA Regime（2026 年 7 月 15 日生效）：</b>負擔能力審查、風險揭露、退款權與 Ombudsman 管道</li></ul></article>
+    </div>
+  </section>
+
+  <section id="references" aria-labelledby="r-t">
+    <div class="sec-head"><span class="sec-tag">References</span><h3 class="sec-title" id="r-t" data-i18n="refTitle">完整出處（APA 7th）</h3></div>
+    <p class="sec-sub" data-i18n="refSub">本頁所有證物的原始連結集中於此，共 10 項：一手官方頁面 5 項、學術文獻 2 項、英美監管來源 3 項。</p>
+    <div class="refs">
+      <ol>
+        <li><b>Klarna — Pay in 4.</b> <span data-i18n="ref1">結帳拆帳產品頁（4 期免息、扣款節奏與費用規則）。</span><br><a href="https://www.klarna.com/us/payments/pay-in-4/" target="_blank" rel="noopener">https://www.klarna.com/us/payments/pay-in-4/</a></li>
+        <li><b>Klarna — Wikipink (US).</b> <span data-i18n="ref2">反信用卡透明公關專頁（本案一號證物）。</span><br><a href="https://www.klarna.com/us/wikipink/" target="_blank" rel="noopener">https://www.klarna.com/us/wikipink/</a></li>
+        <li><b>Klarna — Wikipink (Global).</b> <span data-i18n="ref3">Wikipink 全球版，對照不同市場的透明化敘事。</span><br><a href="https://www.klarna.com/international/wikipink-global/" target="_blank" rel="noopener">https://www.klarna.com/international/wikipink-global/</a></li>
+        <li><b>Klarna — Klarna App.</b> <span data-i18n="ref4">預算追蹤、比價與購物介面官方頁。</span><br><a href="https://www.klarna.com/us/klarna-app/" target="_blank" rel="noopener">https://www.klarna.com/us/klarna-app/</a></li>
+        <li><b>Klarna — Newsroom / Press.</b> <span data-i18n="ref5">122M 用戶、1.3M+ 商家、每日 3.4M 筆交易等規模數據出處。</span><br><a href="https://www.klarna.com/international/press/" target="_blank" rel="noopener">https://www.klarna.com/international/press/</a></li>
+        <li><b>Prelec, D., &amp; Loewenstein, G. (1998).</b> The red and the black: Mental accounting of savings and debt. <i>Marketing Science, 17</i>(1), 4–28. <span data-i18n="ref6">（Pain of Paying 理論）</span><br><a href="https://doi.org/10.1287/mksc.17.1.4" target="_blank" rel="noopener">https://doi.org/10.1287/mksc.17.1.4</a></li>
+        <li><b>Di Maggio, M., Katz, J., &amp; Williams, E. (2022).</b> <i>Buy Now, Pay Later credit: User characteristics and effects on spending patterns</i> (NBER Working Paper No. 30508). <span data-i18n="ref7">（Liquidity Flypaper Effect）</span><br><a href="https://www.nber.org/papers/w30508" target="_blank" rel="noopener">https://www.nber.org/papers/w30508</a></li>
+        <li><b>Consumer Financial Protection Bureau (CFPB).</b> <i>Buy Now, Pay Later: Market trends and consumer impacts.</i><br><a href="https://www.consumerfinance.gov/data-research/research-reports/buy-now-pay-later-market-trends-and-consumer-impacts/" target="_blank" rel="noopener">https://www.consumerfinance.gov/data-research/research-reports/buy-now-pay-later-market-trends-and-consumer-impacts/</a></li>
+        <li><b>Financial Conduct Authority (FCA).</b> <span data-i18n="ref9">英國金融行為監管局官網；Woolard Review 後 BNPL 法定監管，2026 年 7 月 15 日生效。</span><br><a href="https://www.fca.org.uk/" target="_blank" rel="noopener">https://www.fca.org.uk/</a></li>
+        <li><b>Advertising Standards Authority (ASA).</b> <span data-i18n="ref10">裁決查詢官網；2020 年 12 月 23 日針對 Klarna Bank AB 疫情網紅廣告之禁令裁決。</span><br><a href="https://www.asa.org.uk/codes-and-rulings/rulings.html" target="_blank" rel="noopener">https://www.asa.org.uk/codes-and-rulings/rulings.html</a></li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Frictionless Credit or Financial Trap? — Behavioral Marketing and Klarna's BNPL Strategy</span>
+    <span>Case: Klarna (US &amp; UK) · Group 7 · APA 7th</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var currentLang = 'zh';
+  var I18N = {
+    langLabel:{zh:'語言 / Language',en:'Language / 語言'},
+    heroMeta:{zh:'世界議題：消費者財務脆弱性',en:'World Issue: Consumer Financial Vulnerability'},
+    heroLede:{zh:'這是海報右下角 QR Code 連結的證據頁：把 Klarna 的官方主張、結帳實際運作、學術理論與英美監管證據，全部整理在同一頁。只要 3 分鐘，就能對照海報上的每一個論點，自己查核、自己判斷。',en:'This is the evidence page linked from the QR code on the poster. It brings together Klarna\u2019s official claims, how checkout actually works, academic theory, and US & UK regulatory evidence on one page — so you can check every claim on the poster and judge for yourself in about 3 minutes.'},
+    ctaTour:{zh:'開始 3 分鐘導覽 ↓',en:'Start the 3-Minute Tour ↓'},
+    ctaEvidence:{zh:'直接看證據',en:'Jump to the Evidence'},
+    s1l:{zh:'全球活躍用戶與合作商家',en:'Active Consumers & Global Merchants'},
+    s1s:{zh:'全球活躍用戶與合作商家（Klarna, 2026）',en:'Active consumers & merchants worldwide (Klarna, 2026)'},
+    s2l:{zh:'2025 年免息交易占比',en:'2025 Interest-Free Transactions'},
+    s2s:{zh:'2025 年免息交易占比（Klarna, 2025）',en:'Share of interest-free transactions in 2025 (Klarna, 2025)'},
+    s3l:{zh:'美國 BNPL 用戶同時疊多筆貸款',en:'US BNPL Users Stacking Multiple Loans'},
+    s3s:{zh:'美國 BNPL 用戶同時疊多筆貸款（CFPB, 2024）',en:'US BNPL users stacking multiple loans (CFPB, 2024)'},
+    s4l:{zh:'2025 Q1 信用損失，年增 17%',en:'Q1 2025 Credit Losses, +17% YoY'},
+    s4s:{zh:'2025 Q1 信用損失（Q1 2025 Filings）',en:'Q1 2025 credit losses (Q1 2025 Filings)'},
+    routeTitle:{zh:'導覽路線',en:'Guided Tour Route'},
+    routeSub:{zh:'照這個順序看，就能完整走完海報的論證：<b>先聽 Klarna 怎麼說 → 再看結帳怎麼運作 → 然後看監管者查到什麼 → 最後回到理論與判決。</b>',en:'Follow this order to walk through the poster\u2019s full argument: <b>first hear what Klarna says → then see how checkout works → then see what regulators found → finally return to theory and the verdict.</b>'},
+    r1t:{zh:'Klarna 的主張',en:'What Klarna Claims'}, r1d:{zh:'Wikipink 公關專頁如何把自己定位成「比信用卡更健康」的替代方案。',en:'How the Wikipink PR page positions Klarna as a “healthier than credit cards” alternative.'},
+    r2t:{zh:'結帳實際運作',en:'How Checkout Works'}, r2d:{zh:'Pay in 4 與 Klarna App 的真實介面，加上可以自己動手拉的拆帳互動對比。',en:'The real Pay in 4 and Klarna App interfaces, plus a hands-on split-payment comparison you can try yourself.'},
+    r3t:{zh:'反方證據',en:'The Counter-Evidence'}, r3d:{zh:'CFPB、英國 FCA 與 ASA 分別查到了什麼、罰了什麼、改了什麼規則。',en:'What the CFPB, the UK FCA, and the ASA each found, penalised, and changed.'},
+    r4t:{zh:'理論與判決',en:'Theory & Verdict'}, r4d:{zh:'Pain of Paying、Liquidity Flypaper Effect，以及 2026 年 7 月英國新制的結論。',en:'Pain of Paying, the Liquidity Flypaper Effect, and the conclusion from the UK\u2019s July 2026 regime.'},
+    aTitle:{zh:'Klarna 的主張 — Promotion & PR',en:'What Klarna Claims — Promotion & PR'},
+    aSub:{zh:'海報的核心問題是：<b>Klarna 的結帳框架，究竟是在減輕、還是在加深消費者的財務脆弱性？</b>要回答它，先看 Klarna 自己怎麼行銷自己。Wikipink 是 Klarna 的透明化公關專頁（2024 年 4 月推出），也是全案最關鍵的一號證物——它主張 BNPL 是「更健康的信用卡替代方案」。',en:'The poster\u2019s core question is: <b>does Klarna\u2019s checkout framing reduce or deepen consumer financial vulnerability?</b> To answer it, start with how Klarna markets itself. Wikipink is Klarna\u2019s transparency PR page (launched April 2024) and the case\u2019s key Exhibit No. 1 — it claims BNPL is a “healthier alternative to credit cards.”'},
+    a1t:{zh:'Wikipink（美國版）— Klarna 的自我定位',en:'Wikipink (US) — Klarna\u2019s Self-Positioning'},
+    a1q:{zh:'Klarna 在這一頁主張的數字：',en:'The numbers Klarna claims on this page:'},
+    a1b:{zh:'99% 還款率、不到 1% 進入催收、用戶平均欠款 <b>$87</b>——對比信用卡用戶平均欠款 <b>$6,730</b>。這組對比就是海報要檢驗的主張本身：數字是真的，但它是「單一訂單」視角，還是「整個家庭跨 App 疊貸」的視角？',en:'99% repayment rate, under 1% entering collections, and average user balance of <b>$87</b> — versus <b>$6,730</b> for credit cards. This comparison is exactly the claim the poster tests: the numbers may be real, but are they from a “single order” view or a “whole household stacking loans across apps” view?'},
+    a1p:{zh:'對照海報 <b>Impact</b> 區塊的 “Single-Order vs. Household Gap”：Klarna 的 &lt;1% 與 CFPB 查到的 &gt;60% 跨 App 疊貸可以同時成立——差別只在統計的單位。',en:'Compare the poster\u2019s <b>Impact</b> block, “Single-Order vs. Household Gap”: Klarna\u2019s &lt;1% and the CFPB\u2019s &gt;60% cross-app stacking can both be true — the difference is only the unit of measurement.'},
+    a1c:{zh:'開啟 Wikipink (US) ↗',en:'Open Wikipink (US) ↗'},
+    a2t:{zh:'Wikipink（全球版）',en:'Wikipink (Global)'},
+    a2p:{zh:'同一個公關主張的全球版本。與美國版並讀，可以看出 Klarna 如何依市場調整透明化敘事——這是海報 <b>Promotion</b> 分析的對照材料。',en:'The global version of the same PR claim. Read alongside the US version, it shows how Klarna adapts its transparency narrative by market — comparison material for the poster\u2019s <b>Promotion</b> analysis.'},
+    a2c:{zh:'開啟 Wikipink Global ↗',en:'Open Wikipink Global ↗'},
+    a3t:{zh:'Klarna Newsroom — 規模數據來源',en:'Klarna Newsroom — Source of the Scale Figures'},
+    a3p:{zh:'海報頂部的規模數字出自這裡：<b>122M 用戶、1.3M+ 商家、每日 3.4M 筆交易</b>。這是 Klarna 官方發布的新聞中心，也是報告中所有公司規模數據的一手出處。',en:'The scale figures at the top of the poster come from here: <b>122M users, 1.3M+ merchants, and 3.4M transactions per day</b>. This is Klarna\u2019s official newsroom and the primary source for all company scale data in the report.'},
+    a3c:{zh:'開啟 Newsroom ↗',en:'Open Newsroom ↗'},
+    bTitle:{zh:'實際運作 — Product · Price · Place',en:'How It Works — Product · Price · Place'},
+    bSub:{zh:'主張看完，來看產品本身怎麼在結帳頁面運作：<b>0% APR 的拆帳如何降低付款痛感、App 又如何同時扮演「預算工具」與「購物入口」。</b>',en:'After the claims, look at how the product itself works at checkout: <b>how 0% APR splitting lowers the pain of paying, and how the app acts as both a “budgeting tool” and a “shopping gateway.”</b>'},
+    b1t:{zh:'Pay in 4 — 結帳拆帳介面',en:'Pay in 4 — The Checkout Splitting Interface'},
+    b1ul:{zh:'<li><b>4 期免息</b>，每兩週自動扣款一次</li><li>結帳頁只凸顯「今天付 1/4」，總價退到次要位置</li><li>逾期費設有上限（最高 <b>$7</b>），但扣款撞上其他自動扣款時，銀行透支費不在 Klarna 的承諾範圍內</li>',en:'<li><b>4 interest-free instalments</b>, auto-charged every two weeks</li><li>The checkout page highlights only “pay 1/4 today”; the total price moves to a secondary position</li><li>Late fees are capped (max <b>$7</b>), but if a charge collides with other auto-debits, bank overdraft fees are outside Klarna\u2019s promise</li>'},
+    b1p:{zh:'這正是海報 4Ps 中 <b>Price</b> 的矛盾：「0% APR upfront (merchant-funded), yet colliding auto-debits trigger bank overdraft fees.」',en:'This is exactly the <b>Price</b> tension in the poster\u2019s 4Ps: “0% APR upfront (merchant-funded), yet colliding auto-debits trigger bank overdraft fees.”'},
+    b1c:{zh:'開啟 Pay in 4 官方頁 ↗',en:'Open the Official Pay in 4 Page ↗'},
+    b2t:{zh:'Klarna App — 預算工具 × 購物入口',en:'Klarna App — Budget Tool × Shopping Gateway'},
+    b2ul:{zh:'<li><b>預算追蹤</b>、還款提醒、消費分類——「負責任」的一面</li><li>比價、現金回饋、App 內購物——推高消費的一面</li><li>同一個 App 同時是剎車與油門，這是海報所稱 <b>“Fin-Washing” Conflict</b> 的介面證據</li>',en:'<li><b>Budget tracking</b>, repayment reminders, and spending categories — the “responsible” side</li><li>Price comparison, cashback, and in-app shopping — the side that drives more spending</li><li>The same app is both brake and accelerator — interface evidence for what the poster calls the <b>“Fin-Washing” Conflict</b></li>'},
+    b2p:{zh:'對應海報 <b>Product</b>：Pay in 4、Pay Now、Pay in 30 與 App（budgets + cashback）。',en:'Matches the poster\u2019s <b>Product</b>: Pay in 4, Pay Now, Pay in 30, and the App (budgets + cashback).'},
+    b2c:{zh:'開啟 Klarna App 官方頁 ↗',en:'Open the Official Klarna App Page ↗'},
+    labTitle:{zh:'互動實驗室：$120 拆成 4 × $30，痛感少了 75%',en:'Interactive Lab: $120 Split into 4 × $30 — Pain Down 75%'},
+    labSub:{zh:'Prelec &amp; Loewenstein (1998) 的 <b>Pain of Paying（付款痛感）</b>理論指出：付款與消費在時間上「解耦」，痛感就會下降。拉動金額，親自看一次結帳頁面是怎麼重新框架（reframe）同一筆支出的。',en:'Prelec &amp; Loewenstein\u2019s (1998) <b>Pain of Paying</b> theory says that when payment and consumption are decoupled in time, the pain falls. Move the amount and see for yourself how a checkout page reframes the same expense.'},
+    labAmount:{zh:'購物金額（USD）',en:'Purchase Amount (USD)'},
+    labNote:{zh:'時間軸：今天付第 1 期，其後每兩週自動扣款一次，共 6 週付清。0% APR；總額不變，改變的只有「感覺」。',en:'Timeline: pay instalment 1 today, then one auto-charge every two weeks — paid off in 6 weeks. 0% APR; the total never changes, only the “feeling” does.'},
+    vs1t:{zh:'一次付清 — 結帳頁的感受',en:'Pay in Full — How Checkout Feels'}, vs1d:{zh:'全額在按下結帳的瞬間離開帳戶，痛感 100% 集中在今天。',en:'The full amount leaves your account the moment you check out — 100% of the pain lands today.'},
+    vs2t:{zh:'Pay in 4 — 結帳頁的感受',en:'Pay in 4 — How Checkout Feels'}, vs2d:{zh:'頁面凸顯的是第 1 期金額；其餘 3 期變成「未來的事」，當下痛感只剩約 1/4。',en:'The page highlights only the first instalment; the other three become “a future problem,” so the pain right now feels like about 1/4.'},
+    tabClaim:{zh:'Klarna 這樣說',en:'What Klarna Says'}, tabEvidence:{zh:'監管者查到的是',en:'What Regulators Found'},
+    claimUl:{zh:'<li><b>定位：</b>比信用卡更健康、更透明的替代方案（Wikipink, 2024）</li><li><b>還款表現：</b>99% 還款率、&lt;1% 進入催收、平均欠款 $87（vs. 信用卡 $6,730）</li><li><b>產品承諾：</b>97% 交易免息、逾期費有上限、App 提供預算追蹤與提醒</li><li><b>對商家的承諾（B2B）：</b>提高轉換率與客單價（AOV 約 $103），每日 3.4M 筆訂單的流量入口</li>',en:'<li><b>Positioning:</b> a healthier, more transparent alternative to credit cards (Wikipink, 2024)</li><li><b>Repayment:</b> 99% repayment rate, &lt;1% entering collections, average balance $87 (vs. $6,730 for credit cards)</li><li><b>Product promise:</b> 97% of transactions interest-free, capped late fees, budgeting and reminders in the app</li><li><b>Promise to merchants (B2B):</b> higher conversion and average order value (AOV ~$103), with 3.4M orders a day as a traffic gateway</li>'},
+    evTitle:{zh:'同一批消費者，換個統計單位，故事就不一樣了',en:'The Same Consumers — Change the Unit, and the Story Changes'},
+    evUl:{zh:'<li><b>疊貸：</b>&gt;60% 美國 BNPL 用戶同時在多個平台借貸（CFPB, 2024）——單一平台的 &lt;1% 催收率看不到跨 App 的總曝險</li><li><b>使用者輪廓：</b>21% 有信用紀錄的美國成年人用過 BNPL；借款人偏次級信用、信用卡額度使用率約 70%（CFPB）</li><li><b>損失：</b>Klarna 2025 Q1 信用損失 $136M、年增 17%——成長的代價開始出現在財報上</li><li><b>行銷紀錄：</b>2020 年 12 月，英國 ASA 禁止 4 則 #KlarnaIt 網紅廣告，認定其在疫情封城期間不負責任地鼓勵消費</li>',en:'<li><b>Loan stacking:</b> &gt;60% of US BNPL users borrow on multiple platforms at once (CFPB, 2024) — a single platform\u2019s &lt;1% collections rate cannot see total cross-app exposure</li><li><b>User profile:</b> 21% of US adults with a credit record have used BNPL; borrowers skew subprime with ~70% credit-card utilisation (CFPB)</li><li><b>Losses:</b> Klarna\u2019s Q1 2025 credit losses were $136M, up 17% YoY — the cost of growth is showing up in the filings</li><li><b>Marketing record:</b> in December 2020, the UK ASA banned four #KlarnaIt influencer ads, ruling they irresponsibly encouraged spending during lockdown</li>'},
+    cTitle:{zh:'反方證據 — 監管與裁決',en:'The Counter-Evidence — Regulation & Rulings'},
+    cSub:{zh:'這一區是海報論證的另一半：<b>不是 Klarna 的說法，而是美國與英國監管機構的調查、裁決與新法。</b>三份文件分別回答三個問題——市場出了什麼事、廣告哪裡越線、法律接下來怎麼管。',en:'This section is the other half of the poster\u2019s argument: <b>not Klarna\u2019s claims, but investigations, rulings, and new law from US and UK regulators.</b> The three documents answer three questions — what went wrong in the market, where advertising crossed the line, and how the law will govern it next.'},
+    c1t:{zh:'CFPB — Buy Now, Pay Later 市場與消費者衝擊報告',en:'CFPB — Buy Now, Pay Later: Market Trends & Consumer Impacts'},
+    c1p:{zh:'美國消費者金融保護局（CFPB）的官方研究：BNPL 用戶的財務輪廓、<b>跨平台疊貸</b>、自動扣款爭議與數據使用風險，都出自這份報告。它是海報上 CFPB 數據（21% 使用率、&gt;60% 疊貸）的原始出處。',en:'Official research from the US Consumer Financial Protection Bureau (CFPB): BNPL users\u2019 financial profiles, <b>cross-platform loan stacking</b>, auto-debit disputes, and data-use risks all come from this report. It is the original source for the poster\u2019s CFPB figures (21% usage, &gt;60% stacking).'},
+    c1c:{zh:'開啟 CFPB 報告 ↗',en:'Open the CFPB Report ↗'},
+    c2t:{zh:'FCA — BNPL 納入法定監管',en:'FCA — Bringing BNPL Under Statutory Regulation'},
+    c2p:{zh:'英國金融行為監管局（FCA）官網。源自 Woolard Review 的改革將 BNPL 納入法定監管，<b>2026 年 7 月 15 日生效</b>：強制負擔能力審查、風險揭露、退款權與金融申訴專員（Ombudsman）救濟管道。',en:'The UK Financial Conduct Authority (FCA) website. Reforms stemming from the Woolard Review bring BNPL under statutory regulation, <b>effective 15 July 2026</b>: mandatory affordability checks, risk disclosures, refund rights, and access to the Financial Ombudsman.'},
+    c2tip:{zh:'在 FCA 官網搜尋：<code>Deferred Payment Credit</code> 或 <code>Buy Now Pay Later regulation 2026</code>，可找到最新諮詢與立法文件。',en:'Search the FCA site for: <code>Deferred Payment Credit</code> or <code>Buy Now Pay Later regulation 2026</code> to find the latest consultations and legislation.'},
+    c2c:{zh:'前往 FCA 官網 ↗',en:'Go to the FCA Website ↗'},
+    c3t:{zh:'ASA — 2020/12/23 Klarna 廣告禁令',en:'ASA — The 23 Dec 2020 Klarna Ad Ban'},
+    c3p:{zh:'英國廣告標準局（ASA）於 <b>2020 年 12 月 23 日</b>裁決禁止 Klarna Bank AB 的 4 則 #KlarnaIt 疫情封城網紅廣告——這是海報 <b>Promotion</b> 倫理分析的核心裁決案例。',en:'On <b>23 December 2020</b>, the UK Advertising Standards Authority (ASA) banned four of Klarna Bank AB\u2019s #KlarnaIt lockdown influencer ads — the core ruling in the poster\u2019s <b>Promotion</b> ethics analysis.'},
+    c3tip:{zh:'在 ASA 裁決查詢頁搜尋：<code>Klarna Bank AB</code>，日期設定 <code>23 December 2020</code>，即可讀到完整裁決理由。',en:'On the ASA rulings search page, search: <code>Klarna Bank AB</code>, with the date set to <code>23 December 2020</code>, to read the full reasoning.'},
+    c3c:{zh:'前往 ASA 裁決查詢 ↗',en:'Go to ASA Rulings Search ↗'},
+    vTitle:{zh:'理論基礎與 July 2026 判決',en:'Theory & the July 2026 Verdict'},
+    vSub:{zh:'海報的行為科學鏡頭來自兩篇文獻；結論則落在英國新制——<b>當「無摩擦」本身成為風險，監管的回應就是把摩擦加回去。</b>',en:'The poster\u2019s behavioural lens comes from two papers; its conclusion lands on the UK\u2019s new regime — <b>when “frictionlessness” itself becomes the risk, the regulatory answer is to put the friction back.</b>'},
+    v1p:{zh:'付款痛感理論：付款與消費的時間耦合程度，決定消費者有多「痛」。把 $120 拆成 4 × $30，就是把即時痛感切成 1/4——上面互動實驗室的理論出處。',en:'The Pain of Paying theory: how tightly payment and consumption are coupled in time determines how much it “hurts.” Splitting $120 into 4 × $30 cuts the immediate pain to 1/4 — the theory behind the interactive lab above.'},
+    v2p:{zh:'流動性黏蠅紙效應：結帳頁上即時可得的無摩擦信用，會「黏住」並直接轉化為更高的零售支出——解釋了為什麼 BNPL 能同時提高商家 AOV 與消費者曝險。',en:'The Liquidity Flypaper Effect: frictionless credit available instantly at checkout “sticks” and converts directly into higher retail spending — explaining why BNPL can raise merchant AOV and consumer exposure at the same time.'},
+    v2c:{zh:'開啟 NBER Working Paper ↗',en:'Open the NBER Working Paper ↗'},
+    v3t:{zh:'UK FCA Regime — 判決：把摩擦加回去',en:'UK FCA Regime — The Verdict: Put the Friction Back'},
+    v3ul:{zh:'<li><b>Affordability checks：</b>放款前必須做負擔能力審查，不再是結帳頁一鍵通過</li><li><b>Risk disclosures：</b>風險揭露義務，拆帳的總成本與後果必須講清楚</li><li><b>Refund rights &amp; Ombudsman access：</b>退款權保障，並可向金融申訴專員求償</li>',en:'<li><b>Affordability checks:</b> lenders must assess affordability before lending — no more one-click approval at checkout</li><li><b>Risk disclosures:</b> the total cost and consequences of splitting must be made clear</li><li><b>Refund rights &amp; Ombudsman access:</b> refund protection, plus recourse to the Financial Ombudsman</li>'},
+    v3p:{zh:'本組的結論：Klarna 的行銷框架在「單筆訂單」層次大致誠實，但它系統性地讓消費者低估「跨平台總曝險」。當行銷的無摩擦與消費者的財務脆弱性相撞，2026 年英國新制給出的答案，是用制度重新製造健康的摩擦。',en:'Our conclusion: Klarna\u2019s marketing framing is broadly honest at the “single order” level, but it systematically leads consumers to underestimate their “total cross-platform exposure.” When frictionless marketing collides with financial vulnerability, the UK\u2019s 2026 regime answers by rebuilding healthy friction through制度 — through institutional design.'},
+    pollTitle:{zh:'看完兩邊證據，你的判斷是？',en:'After Seeing Both Sides, What Is Your Verdict?'},
+    pollSub:{zh:'點下你的立場，看看此刻這台裝置上其他訪客的分布。（結果只顯示在這台裝置上，不會上傳。）',en:'Tap your position to see how other visitors on this device have voted so far. (Results are shown only on this device and are not uploaded.)'},
+    pollB1:{zh:'Frictionless Credit — 有益的創新',en:'Frictionless Credit — A Beneficial Innovation'},
+    pollB2:{zh:'Financial Trap — 需要被管制的陷阱',en:'Financial Trap — A Trap That Needs Regulating'},
+    pollB3:{zh:'看情境 — 工具中立，用法決定',en:'It Depends — A Neutral Tool, Decided by How It Is Used'},
+    pollDepends:{zh:'看情境',en:'It Depends'},
+    pTitle:{zh:'海報四區塊速覽',en:'The Poster\u2019s Four Blocks at a Glance'},
+    pSub:{zh:'這一區與 A1 海報的四個區塊一一對應，方便對照查核。',en:'This section maps one-to-one to the four blocks on the A1 poster for easy cross-checking.'},
+    p1ul:{zh:'<li>21% 有信用紀錄的美國成年人使用 BNPL；借款人偏次級信用、信用卡額度使用率約 70%（CFPB）</li><li>核心問題：Klarna 的結帳框架是減輕還是加深財務脆弱性？</li><li>Pain of Paying (1998)：$120 → 4 × $30，即時痛感 −75%</li><li>Liquidity Flypaper Effect (2022)：無摩擦信用直接推高零售支出</li>',en:'<li>21% of US adults with a credit record use BNPL; borrowers skew subprime with ~70% credit-card utilisation (CFPB)</li><li>Core question: does Klarna\u2019s checkout framing reduce or deepen financial vulnerability?</li><li>Pain of Paying (1998): $120 → 4 × $30, immediate pain −75%</li><li>Liquidity Flypaper Effect (2022): frictionless credit directly lifts retail spending</li>'},
+    p2ul:{zh:'<li><b>Dual Goals：</b>品牌面「比信用卡更健康」 vs. B2B 面提高轉換率與 AOV（全球約 $103）</li><li><b>Primary Target：</b>現金流受限的 Gen Z 與 Millennials（18–39 歲）＋ 1.3M+ 商家（每日 3.4M 筆訂單）</li><li><b>Positioning：</b>“Smooth, transparent alternative to broken legacy credit cards”</li>',en:'<li><b>Dual Goals:</b> brand side “healthier than credit cards” vs. B2B side lifting conversion & AOV (~$103 globally)</li><li><b>Primary Target:</b> cash-flow-constrained Gen Z & Millennials (ages 18–39) + 1.3M+ merchants (3.4M orders daily)</li><li><b>Positioning:</b> “Smooth, transparent alternative to broken legacy credit cards”</li>'},
+    p3ul:{zh:'<li><b>Product：</b>Pay in 4、Pay Now、Pay in 30 與 App（預算＋現金回饋）</li><li><b>Price：</b>0% APR（商家負擔），但自動扣款相撞會觸發銀行透支費</li><li><b>Place：</b>商品頁 On-Site Messaging ＋ 2025 年 3 月 DoorDash 合作（“burrito loans” 反彈）</li><li><b>Promotion：</b>Wikipink PR（2024 年 4 月） vs. 英國 ASA 禁令（2020 年 12 月，4 則 #KlarnaIt 網紅廣告）</li>',en:'<li><b>Product:</b> Pay in 4, Pay Now, Pay in 30, and the App (budgets + cashback)</li><li><b>Price:</b> 0% APR (merchant-funded), but colliding auto-debits can trigger bank overdraft fees</li><li><b>Place:</b> on-site messaging on product pages + the March 2025 DoorDash deal (“burrito loans” backlash)</li><li><b>Promotion:</b> Wikipink PR (April 2024) vs. the UK ASA ban (December 2020, four #KlarnaIt influencer ads)</li>'},
+    p4ul:{zh:'<li><b>Single-Order vs. Household Gap：</b>Klarna &lt;1% 催收 vs. &gt;60% 跨 App 疊貸與 $136M Q1’25 損失</li><li><b>“Fin-Washing” Conflict：</b>營收依賴衝動型 AOV，與預算管理 PR 互相矛盾</li><li><b>UK FCA Regime（2026 年 7 月 15 日生效）：</b>負擔能力審查、風險揭露、退款權與 Ombudsman 管道</li>',en:'<li><b>Single-Order vs. Household Gap:</b> Klarna &lt;1% collections vs. &gt;60% cross-app stacking and $136M Q1\u201925 losses</li><li><b>“Fin-Washing” Conflict:</b> revenue depends on impulse-driven AOV, contradicting the budgeting PR</li><li><b>UK FCA Regime (effective 15 July 2026):</b> affordability checks, risk disclosures, refund rights, and Ombudsman access</li>'},
+    refTitle:{zh:'完整出處（APA 7th）',en:'Full References (APA 7th)'},
+    refSub:{zh:'本頁所有證物的原始連結集中於此，共 10 項：一手官方頁面 5 項、學術文獻 2 項、英美監管來源 3 項。',en:'All original links for the exhibits on this page are collected here — 10 items in total: 5 primary official pages, 2 academic papers, and 3 US & UK regulatory sources.'},
+    ref1:{zh:'結帳拆帳產品頁（4 期免息、扣款節奏與費用規則）。',en:'Checkout split-payment product page (4 interest-free instalments, charging schedule, and fee rules).'},
+    ref2:{zh:'反信用卡透明公關專頁（本案一號證物）。',en:'Anti-credit-card transparency PR page (Exhibit No. 1 in this case).'},
+    ref3:{zh:'Wikipink 全球版，對照不同市場的透明化敘事。',en:'Global Wikipink edition — comparing transparency narratives across markets.'},
+    ref4:{zh:'預算追蹤、比價與購物介面官方頁。',en:'Official page for budget tracking, price comparison, and the shopping interface.'},
+    ref5:{zh:'122M 用戶、1.3M+ 商家、每日 3.4M 筆交易等規模數據出處。',en:'Source for scale figures: 122M users, 1.3M+ merchants, 3.4M transactions per day.'},
+    ref6:{zh:'（Pain of Paying 理論）',en:'(Pain of Paying theory)'},
+    ref7:{zh:'（Liquidity Flypaper Effect）',en:'(Liquidity Flypaper Effect)'},
+    ref9:{zh:'英國金融行為監管局官網；Woolard Review 後 BNPL 法定監管，2026 年 7 月 15 日生效。',en:'UK Financial Conduct Authority website; post-Woolard Review statutory BNPL regulation, effective 15 July 2026.'},
+    ref10:{zh:'裁決查詢官網；2020 年 12 月 23 日針對 Klarna Bank AB 疫情網紅廣告之禁令裁決。',en:'Rulings search website; the 23 December 2020 ban ruling on Klarna Bank AB\u2019s lockdown influencer ads.'}
+  };
+  // Fix an accidental non-English phrase in v3p EN
+  I18N.v3p.en = 'Our conclusion: Klarna\u2019s marketing framing is broadly honest at the “single order” level, but it systematically leads consumers to underestimate their “total cross-platform exposure.” When frictionless marketing collides with financial vulnerability, the UK\u2019s 2026 regime answers by rebuilding healthy friction through institutional design.';
+
+  var range = document.getElementById('amountRange');
+  var amountOut = document.getElementById('amountOut');
+  var fullAmt = document.getElementById('fullAmt');
+  var splitAmt = document.getElementById('splitAmt');
+  var timeline = document.getElementById('timeline');
+  function weeks(){ return currentLang==='en' ? ['Today','Week 2','Week 4','Week 6'] : ['Today 今天','Week 2','Week 4','Week 6']; }
+  function fmt(n){ return '$' + n.toLocaleString('en-US'); }
+  function renderLab(){
+    var total = parseInt(range.value,10);
+    var each = Math.round(total/4);
+    amountOut.textContent = fmt(total);
+    fullAmt.textContent = fmt(total);
+    splitAmt.textContent = (currentLang==='en' ? 'Due today: ' : '今天只需 ') + fmt(each);
+    timeline.innerHTML='';
+    var w = weeks();
+    for(var i=0;i<4;i++){
+      var d=document.createElement('div'); d.className='tl';
+      d.innerHTML='<div class="tl-w"></div><div class="tl-a"></div>';
+      d.querySelector('.tl-w').textContent=w[i];
+      d.querySelector('.tl-a').textContent=fmt(each);
+      timeline.appendChild(d);
+    }
+  }
+  range.addEventListener('input', renderLab);
+
+  var tabs=[{btn:document.getElementById('tab-claim'),panel:document.getElementById('panel-claim')},{btn:document.getElementById('tab-evidence'),panel:document.getElementById('panel-evidence')}];
+  function selectTab(idx){ tabs.forEach(function(t,i){ var on=i===idx; t.btn.setAttribute('aria-selected', on?'true':'false'); t.panel.hidden=!on; }); }
+  tabs.forEach(function(t,i){ t.btn.addEventListener('click', function(){ selectTab(i); }); });
+
+  var counts={credit:0,trap:0,depends:0};
+  var result=document.getElementById('pollResult');
+  var totalEl=document.getElementById('pollTotal');
+  function renderPoll(){
+    var total=counts.credit+counts.trap+counts.depends;
+    if(total===0){ result.hidden=true; return; }
+    result.hidden=false;
+    Object.keys(counts).forEach(function(k){
+      var pct=Math.round(counts[k]/total*100);
+      result.querySelector('[data-pct="'+k+'"]').textContent=pct+'%';
+      result.querySelector('[data-bar="'+k+'"]').style.width=pct+'%';
+    });
+    totalEl.textContent = currentLang==='en' ? (total + ' vote(s) so far (counted only on this device during this session).') : ('目前共 ' + total + ' 票（僅統計這台裝置本次開啟期間的投票）。');
+  }
+  document.querySelectorAll('[data-vote]').forEach(function(btn){
+    btn.addEventListener('click', function(){ counts[btn.getAttribute('data-vote')]+=1; renderPoll(); });
+  });
+
+  var btnZh=document.getElementById('langZh');
+  var btnEn=document.getElementById('langEn');
+  function setLang(lang){
+    currentLang=lang;
+    document.documentElement.lang = lang==='en' ? 'en' : 'zh-Hant';
+    btnZh.setAttribute('aria-pressed', lang==='zh'?'true':'false');
+    btnEn.setAttribute('aria-pressed', lang==='en'?'true':'false');
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k=el.getAttribute('data-i18n');
+      if(I18N[k] && I18N[k][lang]) el.innerHTML=I18N[k][lang];
+    });
+    renderLab();
+    renderPoll();
+  }
+  btnZh.addEventListener('click', function(){ setLang('zh'); });
+  btnEn.addEventListener('click', function(){ setLang('en'); });
+  renderLab();
+})();
+</script>
+</body>
+</html>
